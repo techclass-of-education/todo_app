@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Todo Pro</title>
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS for Login (image_0.png look) -->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+
+    <!-- Background overlay/patterns (image_0.png की झलक) -->
+    <div class="bg-patterns"></div>
+
+    <!-- Main Container: centered glass-morphism form -->
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="login-box-glass p-5 rounded-4 shadow-lg text-center">
+            
+            <!-- Logo Section (image_0.png) -->
+            <div class="logo-container mb-4">
+                <i class="bi bi-check-circle-fill app-logo-icon"></i>
+                <h1 class="h3 fw-bold text-white mt-2">Todo Pro</h1>
+            </div>
+
+            <!-- Heading -->
+            <h2 class="h5 text-white-50 mb-4">Welcome Back!</h2>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                
+                <!-- Email Input (with User Icon) -->
+                <div class="mb-3 input-group">
+                    <span class="input-group-text bg-transparent border-light-subtle text-white-50">
+                        <i class="bi bi-person-fill"></i>
+                    </span>
+                    <input type="email" class="form-control bg-transparent border-light-subtle text-white" id="email" placeholder="Email" required>
+                </div>
+
+                <!-- Password Input (with Lock and Eye Icons) -->
+                <div class="mb-3 input-group">
+                    <span class="input-group-text bg-transparent border-light-subtle text-white-50">
+                        <i class="bi bi-lock-fill"></i>
+                    </span>
+                    <input type="password" class="form-control bg-transparent border-light-subtle text-white" id="password" placeholder="Password" required>
+                    <span class="input-group-text bg-transparent border-light-subtle text-white-50" id="togglePassword" style="cursor: pointer;">
+                        <i class="bi bi-eye-slash" id="toggleIcon"></i>
+                    </span>
+                </div>
+
+                <!-- Gradient Sign In Button (with Loading Spinner space) -->
+                <button type="submit" class="btn btn-login-gradient w-100 fw-bold mb-3 d-flex justify-content-center align-items-center" id="loginBtn">
+                    <span class="spinner-border spinner-border-sm me-2 d-none" id="loginSpinner" role="status" aria-hidden="true"></span>
+                    Sign In
+                </button>
+
+                <!-- Links (Forgot Password & Register) -->
+                <div class="d-flex justify-content-between text-white-50 small">
+                    <a href="#" class="text-reset text-decoration-none">Forgot Password?</a>
+                    <p class="mb-0">Don't have an account? <a href="register.html" class="text-white fw-bold text-decoration-none">Register</a></p>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap Toast Container (Login Successful/Error) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="loginToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                    <span id="toastMessage">Login Successful!</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Axios CDN -->
+     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Bootstrap 5.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS for Login Logic (Axios) -->
+    <script src="js/login.js"></script>
+
+</body>
+</html>

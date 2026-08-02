@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Todo Pro</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-light-blue">
+
+    <div class="d-flex w-100 h-100">
+        
+        <!-- SIDEBAR -->
+        <nav class="sidebar d-flex flex-column p-3 text-white">
+            <a href="/" class="d-flex align-items-center mb-4 text-white text-decoration-none">
+                <i class="bi bi-check-circle-fill fs-4 me-2"></i>
+                <span class="fs-4 fw-bold">Todo Pro</span>
+            </a>
+            <hr>
+            <ul class="nav nav-pills flex-column mb-auto mt-2">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active text-white mb-2 shadow-sm">
+                        <i class="bi bi-grid-fill me-2"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link text-white-50 mb-2 sidebar-link">
+                        <i class="bi bi-card-list me-2"></i> Todos
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link text-white-50 mb-2 sidebar-link">
+                        <i class="bi bi-person-fill me-2"></i> Profile
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link text-white-50 sidebar-link">
+                        <i class="bi bi-gear-fill me-2"></i> Settings
+                    </a>
+                </li>
+            </ul>
+            <hr>
+            <div>
+                <button class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right me-2"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content flex-grow-1 p-4 overflow-auto">
+            
+            <!-- Top Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <div class="d-flex align-items-center">
+                    <div class="user-avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center fs-4 me-3">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <h2 class="mb-0 fw-bold text-dark">Welcome, <span id="userNameDisplay">User</span></h2>
+                </div>
+                <div>
+                    <i class="bi bi-bell fs-5 text-muted me-3 cursor-pointer"></i>
+                </div>
+            </div>
+
+            <!-- Dashboard Metric Cards -->
+            <div class="row g-4 mb-4">
+                <!-- Pending -->
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 shadow-sm rounded-4 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-box bg-warning-subtle text-warning rounded-3 p-3 me-3">
+                                <i class="bi bi-clock-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Pending Tasks</h6>
+                                <h3 class="fw-bold mb-0" id="pendingCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Completed -->
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 shadow-sm rounded-4 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-box bg-success-subtle text-success rounded-3 p-3 me-3">
+                                <i class="bi bi-check-circle-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Completed Tasks</h6>
+                                <h3 class="fw-bold mb-0" id="completedCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Today's -->
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 shadow-sm rounded-4 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-box bg-primary-subtle text-primary rounded-3 p-3 me-3">
+                                <i class="bi bi-calendar-day-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Today's Tasks</h6>
+                                <h3 class="fw-bold mb-0" id="todayCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Total -->
+                <div class="col-md-3">
+                    <div class="card metric-card border-0 shadow-sm rounded-4 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-box bg-purple-subtle text-purple rounded-3 p-3 me-3">
+                                <i class="bi bi-list-task fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Total Tasks</h6>
+                                <h3 class="fw-bold mb-0" id="totalCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left Column (Add Todo + Table) -->
+                <div class="col-lg-8">
+                    
+                    <!-- Add Todo Section -->
+                    <div class="card border-0 shadow-sm rounded-4 mb-4 p-2">
+                        <div class="card-body">
+                            <h5 class="fw-bold mb-3">Add Todo</h5>
+                            <form id="addTodoForm" class="d-flex gap-3">
+                                <input type="text" id="todoTitle" class="form-control rounded-pill bg-light border-0 px-4" placeholder="Enter add todo..." required>
+                                <select id="todoPriority" class="form-select w-auto rounded-pill bg-light border-0">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                                <button type="submit" class="btn btn-dark rounded-pill px-4">Create Todo</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Todo Table -->
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4">Todo Table</h5>
+                            <div class="table-responsive">
+                                <table class="table table-borderless align-middle">
+                                    <thead class="text-muted border-bottom">
+                                        <tr>
+                                            <th>Task</th>
+                                            <th>Priority</th>
+                                            <th>Due Date</th>
+                                            <th>Status</th>
+                                            <th>Edit</th>
+                                            <th>Delete</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="todoTableBody">
+                                        <!-- Data will be injected here via Axios -->
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4 text-muted">Loading tasks...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Progress + Recent) -->
+                <div class="col-lg-4">
+                    <!-- Progress Bar -->
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold mb-0">Progress Bar</h6>
+                                <span class="text-muted small" id="progressText">0%</span>
+                            </div>
+                            <p class="text-muted small mb-2">Overall</p>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-gradient-purple" id="progressBar" role="progressbar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Todos (Timeline) -->
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4">Recent Todos</h5>
+                            <div class="timeline" id="recentTodosList">
+                                <!-- Data will be injected here via Axios -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Axios & Bootstrap JS -->
+   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* --- DASHBOARD STYLING --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 100%);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 260px;
+    background-color: #1a1d2d; /* Dark theme for sidebar */
+    height: 100vh;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.sidebar .nav-link {
+    border-radius: 8px;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link.active {
+    background-color: #2d3248;
+    color: #fff !important;
+}
+
+.sidebar .sidebar-link:hover {
+    background-color: rgba(255,255,255,0.05);
+    color: #fff !important;
+}
+
+/* Main Content Area */
+.main-content {
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+}
+
+/* Cards */
+.metric-card {
+    transition: transform 0.2s ease-in-out;
+}
+.metric-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Custom Colors for Icons */
+.bg-purple-subtle { background-color: #f3e8ff !important; }
+.text-purple { color: #9333ea !important; }
+.bg-gradient-purple { background: linear-gradient(90deg, #3b82f6, #9333ea); }
+
+/* Table Styling */
+.table th {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.table td {
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+/* Badges for Priority/Status */
+.badge-priority-high { background-color: #fee2e2; color: #ef4444; padding: 6px 12px; border-radius: 6px; }
+.badge-priority-medium { background-color: #fef3c7; color: #d97706; padding: 6px 12px; border-radius: 6px; }
+.badge-priority-low { background-color: #e0f2fe; color: #3b82f6; padding: 6px 12px; border-radius: 6px; }
+.badge-status-completed { background-color: #dcfce7; color: #16a34a; padding: 6px 12px; border-radius: 6px; }
+
+/* Timeline (Recent Todos) */
+.timeline {
+    position: relative;
+    padding-left: 20px;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 90%;
+    width: 2px;
+    background-color: #e5e7eb;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #94a3b8;
+    border: 2px solid #fff;
+}
