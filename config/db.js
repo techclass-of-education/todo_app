@@ -12,7 +12,7 @@ const pool = mysql.createPool({
     queueLimit: 0
 });
 
-// Promise wrapper ताकि हम async/await का इस्तेमाल कर सकें
+
 const promisePool = pool.promise();
 
 module.exports = promisePool;

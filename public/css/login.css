@@ -8,6 +8,11 @@
     position: relative;
 }
 
+::placeholder
+{
+    color: rgba(250, 235, 215, 0.722) !important;
+}
+
 /* 2. Background Patterns (City/Holographic Feel from image_0.png) */
 .bg-patterns {
     position: absolute;

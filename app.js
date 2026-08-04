@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const session = require('express-session');
+const path=require("path")
 require('dotenv').config();
 
 const app = express();
@@ -52,7 +53,9 @@ app.use('/api/todos', todoRoutes); // Todo API Base Path Set
 app.use('/api/profile', profileRoutes);
 
 
-
+app.get('/', (req, res) => {
+ res.sendFile(path.join(__dirname,"public","login.html"));
+});
 
 app.get('/', (req, res) => {
     res.send("Welcome to Todo App API");
