@@ -1,5 +1,5 @@
-axios.defaults.baseURL = 'http://localhost:5000/api';
-axios.defaults.withCredentials = true;
+axios.defaults.baseURL = window.location.origin + "/api";
+axios.defaults.withCredentials = true; // Session/Cookies 
 
 document.addEventListener('DOMContentLoaded', () => {
     const profileForm = document.getElementById('profileForm');
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             await axios.put('/profile/password', { currentPassword, newPassword });
             alert("Password changed successfully!");
-            passwordForm.reset(); // फॉर्म क्लियर करें
+            passwordForm.reset(); 
         } catch (error) {
             alert(error.response?.data?.message || "Failed to change password.");
         }

@@ -1,6 +1,6 @@
 // Axios Base Configuration
-axios.defaults.baseURL = 'http://localhost:5000/api';
-axios.defaults.withCredentials = true; // Session Cookie भेजने के लिए बहुत ज़रूरी है
+axios.defaults.baseURL = window.location.origin + "/api";
+axios.defaults.withCredentials = true; // Session/Cookies 
 
 // Global State
 let todos = [];
@@ -22,15 +22,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Fetch All Todos on Page Load
     const fetchTodos = async () => {
         try {
-            // alert()
+          
             const response = await axios.get('/todos/');
-            // alert()
+          
             todos = response.data;
-            // alert()
+           
             renderDashboard();
-            // alert()
+           
         } catch (error) {
-            // alert()
+            
             console.error("Error fetching todos", error);
             // अगर User Login नहीं है (401 Unauthorized), तो वापस Login पेज पर भेज दें
             if (error.response && error.response.status === 401) {
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // --- Render Recent Todos (Timeline) ---
         recentTodosList.innerHTML = '';
-        const recentTodos = todos.slice(0, 5); // सिर्फ ताज़ा 5
+        const recentTodos = todos.slice(0, 5);
         recentTodos.forEach(todo => {
             const timeAgo = new Date(todo.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const div = document.createElement('div');
@@ -129,11 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 priority: priorityInput.value
             });
             
-            // नया Todo लिस्ट में सबसे ऊपर जोड़ें और दोबारा Render करें
+           
             todos.unshift(response.data.todo);
             renderDashboard();
             
-            // Form Reset करें
+            // Form Reset
             titleInput.value = '';
             priorityInput.value = 'Medium';
         } catch (error) {
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchTodos();
 });
 
-// --- Global Functions (Table Actions के लिए) ---
+// --- Global Functions (For Table Actions) ---
 
 // Toggle Status (Pending <-> Completed)
 window.toggleStatus = async (id, currentStatus) => {
@@ -167,8 +167,8 @@ window.toggleStatus = async (id, currentStatus) => {
         const index = todos.findIndex(t => t.id === id);
         if(index !== -1) {
             todos[index].status = newStatus;
-            // Dashboard फिर से Render करने के लिए Event Dispatch करें 
-            // (चूँकि यह global function है, हम सीधा fetchTodos कॉल कर सकते हैं, या पेज रीलोड कर सकते हैं)
+            // Dashboard again Render Event Dispatch 
+        
             window.location.reload(); 
         }
     } catch (error) {
@@ -182,7 +182,7 @@ window.deleteTodo = async (id) => {
     if (confirm("Are you sure you want to delete this task?")) {
         try {
             await axios.delete(`/todos/${id}`);
-            // पेज को रीलोड करें ताकि ताज़ा डेटा दिखे (या locally array से splice कर सकते हैं)
+          
             window.location.reload();
         } catch (error) {
             console.error("Error deleting todo", error);
@@ -194,5 +194,5 @@ window.deleteTodo = async (id) => {
 // Edit Todo (Basic Implementation for now)
 window.editTodo = (id) => {
     alert(`Edit feature for Todo ID: ${id} will be implemented in the next module!`);
-    // आप यहाँ एक Modal ओपन कर सकते हैं
+  
 };

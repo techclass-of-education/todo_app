@@ -1,6 +1,6 @@
 // API Base Configuration
-axios.defaults.baseURL = 'http://localhost:5000/api';
-axios.defaults.withCredentials = true; // Session/Cookies भेजने के लिए ज़रूरी
+axios.defaults.baseURL = window.location.origin + "/api";
+axios.defaults.withCredentials = true; // Session/Cookies  
 
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('loginForm');
@@ -27,17 +27,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Handle Login Form Submit using Axios
     loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault(); // पेज को रिफ्रेश होने से रोकें
+        e.preventDefault(); 
         const email = emailInput.value;
         const password = passwordInput.value;
         console.log(email,password)
 
-        // Button को Loading State में बदलें
+        /
         loginBtn.disabled = true;
         loginSpinner.classList.remove('d-none');
 
         try {
-            // Axios POST Request Backend को भेजना
+            // Axios POST Request Backend 
             const response = await axios.post('/auth/login', { email, password });
 
             // Success Handling
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             toastMessage.innerText = response.data.message || "Login Successful!";
             loginToast.show();
 
-            // 1.5 सेकंड बाद Dashboard पर Redirect करें
+            // 1.5sec Dashboard Redirect
             setTimeout(() => {
                 window.location.href = 'dashboard.html';
             }, 1500);
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Error Handling
             loginToastElement.classList.replace('bg-success', 'bg-danger');
             
-            // Backend से आया हुआ Error message दिखाएं
+            // Backend  Error message 
             if (error.response && error.response.data) {
                 toastMessage.innerText = error.response.data.message || "Login Failed!";
             } else {
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             loginToast.show();
         } finally {
-            // Button को वापस Normal State में लाएं
+            // Button Normal State
             loginBtn.disabled = false;
             loginSpinner.classList.add('d-none');
         }

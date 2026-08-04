@@ -8,10 +8,19 @@ require('dotenv').config();
 const app = express();
 
 // --- SECURITY & MIDDLEWARES ---
-app.use(helmet()); // Sets secure HTTP headers
-app.use(cors({ origin: ['http://127.0.0.1:5500','http://localhost:5500'], credentials: true })); // Frontend URL allow
+app.use(helmet(
+    {   
+        crossOriginEmbedderPolicy:false,
+        contentSecurityPolicy:false
+    }
+     )); // Sets secure HTTP headers
+
+
+app.use(cors({ origin: 'http://54.252.239.215', credentials: true })); // Frontend URL allow
 app.use(express.json()); // Parses incoming JSON requests
 app.use(express.urlencoded({ extended: true }));
+
+app.use(express.static(path.join(__dirname, "public")));
 
 // Rate Limiting (To stop Brute-force attacks)
 const limiter = rateLimit({

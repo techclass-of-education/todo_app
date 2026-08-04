@@ -1,5 +1,6 @@
 // Axios Configuration
-axios.defaults.baseURL = 'http://localhost:5000/api';
+axios.defaults.baseURL = window.location.origin + "/api";
+axios.defaults.withCredentials = true; // Session/Cookies 
 
 document.addEventListener('DOMContentLoaded', () => {
     const registerForm = document.getElementById('registerForm');
@@ -15,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerToast = new bootstrap.Toast(registerToastElement);
 
     registerForm.addEventListener('submit', async (e) => {
-        e.preventDefault(); // फॉर्म को डिफ़ॉल्ट रूप से सबमिट होने से रोकें
+        e.preventDefault(); 
 
         const name = nameInput.value;
         const email = emailInput.value;
@@ -26,21 +27,21 @@ document.addEventListener('DOMContentLoaded', () => {
         registerSpinner.classList.remove('d-none');
 
         try {
-            // Backend API को Axios POST Request भेजें
+            // Backend API Axios POST Request
             const response = await axios.post('/auth/register', { name, email, password });
 
-            // Success Toast दिखाएँ
+            // Success Toast 
             registerToastElement.classList.replace('bg-danger', 'bg-success');
             toastMessage.innerText = response.data.message || "Registration Successful! Redirecting to login...";
             registerToast.show();
 
-            // 2 सेकंड बाद Login पेज पर भेज दें
+            // 2s Login redirect 
             setTimeout(() => {
                 window.location.href = 'login.html';
             }, 2000);
 
         } catch (error) {
-            // Error Toast दिखाएँ (जैसे Email already exists)
+            // Error Toast (if Email already exists)
             registerToastElement.classList.replace('bg-success', 'bg-danger');
             
             if (error.response && error.response.data) {
@@ -50,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             registerToast.show();
         } finally {
-            // Button को वापस Normal करें
+            // Button Normal
             registerBtn.disabled = false;
             registerSpinner.classList.add('d-none');
         }
