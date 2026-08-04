@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const password = passwordInput.value;
         console.log(email,password)
 
-        /
+        
         loginBtn.disabled = true;
         loginSpinner.classList.remove('d-none');
 
